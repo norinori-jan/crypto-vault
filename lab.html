@@ -322,7 +322,7 @@ input[type=text],input[type=password],textarea,select{
 @media(min-width:700px){.lab-next-bar{bottom:12px;left:auto;right:12px;width:min(420px,calc(100vw - 24px))}}
 @media(max-width:699px){.nemi-flow{grid-template-columns:1fr 1fr!important}.nemi-flow>div:last-child{grid-column:1/-1}}
 
-/* 2026-11-29-02: iPhone readable / tap-safe overrides */
+/* 2026-11-29-03: iPhone readable / tap-safe overrides */
 body{
   background:#ffffff;color:#111111;font-size:16px;line-height:1.6;
   padding-bottom:88px;
@@ -1672,7 +1672,7 @@ X-Content-Type-Options: nosniff"></textarea>
         <input type="text" id="vault-sync-endpoint" placeholder="https://sync-worker.xxxx.workers.dev" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--mono);margin-bottom:10px">
         <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:6px">クラウド同期 トークン</label>
         <input type="password" id="vault-sync-token" placeholder="同期トークン" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--mono);margin-bottom:10px">
-        <button class="btn btn-ghost" onclick="saveVaultSyncConfig()" style="width:100%;justify-content:center">同期設定を保存</button>
+        <button class="btn btn-ghost" data-action="vault-sync" style="width:100%;justify-content:center">同期設定を保存</button>
         <div id="vault-sync-msg" style="margin-top:8px;font-size:11px;color:var(--muted)"></div>
       </div>
     </div>
@@ -1680,7 +1680,7 @@ X-Content-Type-Options: nosniff"></textarea>
       <div class="section-body open" style="display:block">
         <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:6px">マスターパスワード</label>
         <input type="password" id="vault-master-pw" placeholder="マスターパスワードを入力" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--mono);margin-bottom:10px">
-        <button class="btn btn-green" onclick="unlockVault()" style="width:100%;justify-content:center">🔓 アンロック</button>
+        <button class="btn btn-green" data-action="vault-unlock" style="width:100%;justify-content:center">🔓 アンロック</button>
         <div id="vault-unlock-msg" style="margin-top:10px;font-size:12px"></div>
       </div>
     </div>
@@ -1688,7 +1688,7 @@ X-Content-Type-Options: nosniff"></textarea>
 
   <div id="vault-unlocked-area" style="display:none">
     <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
-      <button class="btn btn-ghost" onclick="lockVault()">🔒 ロック</button>
+      <button class="btn btn-ghost" data-action="vault-lock">🔒 ロック</button>
     </div>
 
     <div class="section">
@@ -1697,7 +1697,7 @@ X-Content-Type-Options: nosniff"></textarea>
         <input type="text" id="vault-item-title" placeholder="例: quick-refのWi-Fiパスワード" style="width:100%;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);margin-bottom:10px">
         <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:6px">秘密の値</label>
         <textarea id="vault-item-secret" placeholder="パスワードやメモの中身" style="width:100%;min-height:70px;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--mono);margin-bottom:10px"></textarea>
-        <button class="btn btn-green" onclick="addVaultItem()" style="width:100%;justify-content:center">＋ 暗号化して保存</button>
+        <button class="btn btn-green" data-action="vault-add" style="width:100%;justify-content:center">＋ 暗号化して保存</button>
       </div>
     </div>
 
@@ -1751,14 +1751,16 @@ X-Content-Type-Options: nosniff"></textarea>
   </button>
 </nav>
 
-<div class="build-badge">ビルド 2026-11-29-02
+<div class="build-badge">ビルド 2026-11-29-03
   <button type="button" data-action="check-update" style="margin-left:6px;min-height:44px">更新を確認</button>
 </div>
 
 <script>
 // ── UNIFIED NAV (replaces showPage, syncs top+bottom) ──────────────
+const LAB_TOP_URL='https://norinori-jan.github.io/security-hub/';
+function goTop(){try{location.assign(LAB_TOP_URL)}catch(_){location.href=LAB_TOP_URL}}
 function updateLabNext(id) {
-  const sequence = ['home','attack','crypto','ctf','threat','packet','dashboard','passport'];
+  const sequence = ['home','attack','crypto','ctf','threat','packet','dashboard','passport','trouble'];
   let bar = document.getElementById('lab-next-bar');
   if (!bar) {
     bar = document.createElement('div');
@@ -1770,7 +1772,7 @@ function updateLabNext(id) {
   const isLast = idx === sequence.length - 1;
   const next = isLast ? 'home' : (idx >= 0 ? sequence[idx + 1] : sequence[0]);
   const back = idx > 0 ? sequence[idx - 1] : 'home';
-  const labels = {home:'次：攻撃',attack:'次：暗号',crypto:'次：CTF',ctf:'次：脅威分析',threat:'次：通信解析',packet:'次：スコア',dashboard:'次：パスポート',passport:'完了・TOPへ戻る'};
+  const labels = {home:'次：攻撃',attack:'次：暗号',crypto:'次：CTF',ctf:'次：脅威分析',threat:'次：通信解析',packet:'次：スコア',dashboard:'次：パスポート',passport:'次：困った時',trouble:'完了・TOPへ戻る'};
   const step = idx >= 0 ? idx + 1 : 1;
   const indicator = document.querySelector('#lab-step') || document.querySelector('#lab-step-trouble');
   if (indicator) indicator.textContent = `ステップ ${step} / ${sequence.length}`;
@@ -1822,14 +1824,23 @@ document.addEventListener('click', function(ev) {
   if (action === 'purpose-trouble') gotoPage('trouble');
   if (action === 'skill-theme') {
     const skill = actionEl.dataset.cryptolabSkill;
-    try { localStorage.setItem('cryptolab_skill_' + skill, 'done'); } catch (_) {}
-    actionEl.classList.add('done');
-    const span=actionEl.querySelector('span'); if(span) span.textContent='完了';
+    const key='cryptolab_skill_'+skill;
+    let done=false; try{done=localStorage.getItem(key)==='done'}catch(_){}
+    done=!done;
+    try{done?localStorage.setItem(key,'done'):localStorage.removeItem(key)}catch(_){}
+    actionEl.classList.toggle('done',done);
+    const span=actionEl.querySelector('span'); if(span) span.textContent=done?'完了':'未着手';
     gotoPage(actionEl.dataset.theme);
   }
   if (action === 'flow-back') gotoPage(actionEl.dataset.page);
   if (action === 'flow-next') gotoPage(actionEl.dataset.page);
-  if (action === 'flow-top') window.location.href='https://norinori-jan.github.io/security-hub/';
+  if (action === 'flow-top') goTop();
+  if (action === 'vault-sync') saveVaultSyncConfig();
+  if (action === 'vault-unlock') unlockVault();
+  if (action === 'vault-lock') lockVault();
+  if (action === 'vault-add') addVaultItem();
+  if (action === 'vault-reveal') revealVaultItem(actionEl.dataset.vaultId);
+  if (action === 'vault-delete') deleteVaultItem(actionEl.dataset.vaultId);
   if (action === 'check-update') {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.getRegistration().then(async reg => {
@@ -1840,6 +1851,10 @@ document.addEventListener('click', function(ev) {
       }).catch(() => alert('更新確認に失敗しました。ページを再読み込みしてください。'));
     } else location.reload();
   }
+  if (action === 'trouble-select') { troubleIndex=+actionEl.dataset.trouble; troubleStage='now'; renderTrouble(); }
+  if (action === 'trouble-next') { troubleStage='next'; renderTrouble(); }
+  if (action === 'trouble-further') { troubleStage='later'; renderTrouble(); }
+  if (action === 'trouble-list') { troubleIndex=null; troubleStage='list'; renderTrouble(); }
   if (action === 'trouble-copy') {
     const pre = actionEl.parentElement.querySelector('pre');
     const text = pre ? pre.textContent : '';
@@ -1849,6 +1864,7 @@ document.addEventListener('click', function(ev) {
   }
 });
 
+let troubleIndex=null,troubleStage='list';
 const troubleItems = [
   {symptom:'ボタンが押せない',why:'JavaScript例外、重なり、描画前バインド、または画面キャッシュが原因です。',
    now:'ページを最新表示にし、押せないボタンの中心を再確認します。',
@@ -1894,15 +1910,18 @@ const troubleItems = [
 function renderTrouble() {
   const grid=document.getElementById('trouble-grid');
   if(!grid)return;
-  grid.innerHTML=troubleItems.map((x,i)=>`<article class="trouble-card" data-trouble="${i}">
-    <h3>${i+1}. ${x.symptom}</h3>
-    <p><b>なぜ起きるか：</b>${x.why}</p>
-    <p><b>今すぐ：</b>${x.now}</p>
-    <p><b>PowerShell：</b></p><pre>${x.command.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</pre>
-    <button type="button" class="purpose-btn" data-action="trouble-copy">コマンドをコピー</button>
-    <p><b>それでもダメなら：</b>${x.fallback}</p>
-    <p><b>さらにその先：</b>${x.next}</p>
-  </article>`).join('');
+  if(typeof troubleIndex==='undefined') troubleIndex=null;
+  if(typeof troubleStage==='undefined') troubleStage='list';
+  if(troubleIndex===null){
+    grid.innerHTML='<div class="trouble-grid">'+troubleItems.map((x,i)=>`<button type="button" class="purpose-btn" data-action="trouble-select" data-trouble="${i}">${i+1}. ${x.symptom}</button>`).join('')+'</div>';
+    return;
+  }
+  const x=troubleItems[troubleIndex];
+  const stageText=troubleStage==='next'?`<p><b>次の手：</b>${x.fallback}</p><p><b>画面の言葉：</b>「次の手」を確認し、別の端末または別ブラウザへ進みます。</p>`:
+    troubleStage==='later'?`<p><b>さらにその先：</b>${x.next}</p><p><b>画面の言葉：</b>解決しなければ、証拠・時刻・画面表示を控えて窓口へ進みます。</p>`:
+    `<p><b>今すぐやること：</b>${x.now}</p><p><b>なぜ起きるか：</b>${x.why}</p><p><b>PowerShell確認：</b></p><pre>${x.command.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</pre><button type="button" class="purpose-btn" data-action="trouble-copy">コマンドをコピー</button>`;
+  grid.innerHTML=`<article class="trouble-card"><h3>${troubleIndex+1}. ${x.symptom}</h3>${stageText}
+    <div class="guard-actions"><button type="button" class="purpose-btn" data-action="trouble-next">次の手へ</button><button type="button" class="purpose-btn" data-action="trouble-further">さらにその先へ</button><button type="button" class="purpose-btn" data-action="trouble-list">症状一覧へ</button></div></article>`;
 }
 document.addEventListener('DOMContentLoaded',()=>{renderTrouble();renderSkillState();updateLabNext('home')});
 function renderSkillState(){
@@ -2545,6 +2564,8 @@ async function unlockVault() {
       await crypto.subtle.decrypt({ name: 'AES-GCM', iv: hex2buf(items[0].iv) }, key, hex2buf(items[0].ct));
     }
     vaultKey = key;
+    document.querySelectorAll('#vault-locked-area button, #vault-unlocked-area button').forEach(b => b.disabled=false);
+    document.querySelectorAll('.guest-lock-overlay').forEach(el => el.remove());
     document.getElementById('vault-master-pw').value = '';
     document.getElementById('vault-locked-area').style.display = 'none';
     document.getElementById('vault-unlocked-area').style.display = 'block';
@@ -2559,6 +2580,8 @@ function lockVault() {
   document.getElementById('vault-locked-area').style.display = 'block';
   document.getElementById('vault-unlocked-area').style.display = 'none';
   document.getElementById('vault-unlock-msg').innerHTML = '';
+  document.querySelectorAll('#vault-locked-area button, #vault-unlocked-area button').forEach(b => b.disabled=false);
+  document.querySelectorAll('.guest-lock-overlay').forEach(el => el.remove());
 }
 
 async function addVaultItem() {
@@ -2689,8 +2712,8 @@ function renderVaultList() {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <div style="font-weight:600">${item.title}</div>
           <div style="display:flex;gap:6px">
-            <button class="btn btn-ghost" onclick="revealVaultItem('${item.id}')" style="padding:6px 10px;font-size:11px">👁 表示</button>
-            <button class="btn btn-ghost" onclick="deleteVaultItem('${item.id}')" style="padding:6px 10px;font-size:11px;color:var(--red)">削除</button>
+            <button class="btn btn-ghost" data-action="vault-reveal" data-vault-id="${item.id}" style="padding:6px 10px;font-size:11px">👁 表示</button>
+            <button class="btn btn-ghost" data-action="vault-delete" data-vault-id="${item.id}" style="padding:6px 10px;font-size:11px;color:var(--red)">削除</button>
           </div>
         </div>
         <div id="vault-secret-${item.id}" style="display:none;margin-top:10px;padding:10px;background:var(--bg);border-radius:8px;font-family:var(--mono);font-size:12px;word-break:break-all"></div>
