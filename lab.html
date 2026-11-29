@@ -296,6 +296,31 @@ body { padding-bottom: var(--bottom-nav-h); }
   50%{transform:translateX(-6px);opacity:1}
   100%{transform:translateX(0);opacity:.7}
 }
+
+/* iPhone high-contrast learning controls */
+:root{
+  --lab-bg:#070b14;--lab-panel:#18243a;--lab-line:#64789a;
+  --lab-text:#ffffff;--lab-muted:#d1d9e8;
+}
+body{background:var(--lab-bg);color:var(--lab-text)}
+.section,.mod-card,.passport,.compare-pane,.demo-pane,.term-out,.code-block{
+  background:var(--lab-panel);border:2px solid var(--lab-line);box-shadow:none
+}
+.section-title,.mod-card-title,.label-val,.term-out,.code-block pre{color:var(--lab-text)}
+.section-header,.field label,.mod-card-sub,.slider-lbl,.label-key,.xp-num,.progress-info{color:var(--lab-muted)}
+input[type=text],input[type=password],textarea,select{
+  background:#0b1322;border:2px solid var(--lab-line);color:#fff;font-size:16px;min-height:44px
+}
+.btn,.nav-tab,.bottom-nav-item{min-height:44px;font-size:13px}
+.lab-next-bar{position:fixed;left:12px;right:12px;bottom:calc(var(--bottom-nav-h) + 8px);z-index:150;
+  display:flex;gap:8px;padding:8px;background:#101a2a;border:2px solid #64789a;border-radius:12px}
+.lab-next-bar button,.lab-next-bar a{flex:1;min-height:44px;border:2px solid #64789a;border-radius:8px;
+  background:#1b2a43;color:#fff;font-size:13px;font-weight:700;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;text-align:center}
+.lab-next-bar .next{border-color:#66ff99;color:#66ff99}
+.lab-next-bar .top{border-color:#72d6ff;color:#72d6ff}
+@media(min-width:700px){.lab-next-bar{bottom:12px;left:auto;right:12px;width:min(420px,calc(100vw - 24px))}}
+@media(max-width:699px){.nemi-flow{grid-template-columns:1fr 1fr!important}.nemi-flow>div:last-child{grid-column:1/-1}}
 </style>
 </head>
 
@@ -357,6 +382,21 @@ body { padding-bottom: var(--bottom-nav-h); }
   <div style="margin-bottom:24px">
     <div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--green);margin-bottom:6px;text-shadow:0 0 30px rgba(0,255,136,.2)">White Hat<br>Learning Platform</div>
     <div style="font-size:12px;color:var(--muted);line-height:1.8">VAULT自体を「教材」として使い、本物の暗号・攻撃・防御を体験する。<br>WebCrypto APIで実際に動く — シミュレーションではなく実行。</div>
+  </div>
+
+  <div class="section" style="margin-bottom:18px">
+    <div class="section-header"><span class="section-tag tag-info">NEW</span><span class="section-title">ネミ語 × 暗号：層ごとの流れ</span></div>
+    <div class="section-body open" style="display:block">
+      <div style="display:grid;grid-template-columns:repeat(5,minmax(110px,1fr));gap:8px" class="nemi-flow">
+        <div class="mono-val"><b>1 入力</b><br>通常の文章</div>
+        <div class="mono-val"><b>2 新ネミ語置換</b><br>難読化・略記</div>
+        <div class="mono-val"><b>3 暗号化</b><br>AES-GCM</div>
+        <div class="mono-val"><b>4 復号</b><br>同じパスコード</div>
+        <div class="mono-val"><b>5 逆置換</b><br>元の文章</div>
+      </div>
+      <div class="warn-banner" style="margin-top:10px">ネミ語は暗号強度を上げません。置換表を公開済み旧語彙へ戻さず、パスコード由来の鍵で暗号文として保存します。欠落・衝突・誤パスコードでは処理を停止します。</div>
+      <div class="btn-row"><button type="button" class="btn btn-blue" onclick="gotoPage('crypto',this)">暗号を試す</button><a class="btn btn-ghost" href="https://norinori-jan.github.io/security-hub/" style="text-decoration:none">TOPへ戻る</a></div>
+    </div>
   </div>
 
   <div class="mod-grid">
@@ -1622,6 +1662,21 @@ X-Content-Type-Options: nosniff"></textarea>
 
 <script>
 // ── UNIFIED NAV (replaces showPage, syncs top+bottom) ──────────────
+function updateLabNext(id) {
+  const sequence = ['home','attack','crypto','ctf','threat','packet','dashboard','passport'];
+  let bar = document.getElementById('lab-next-bar');
+  if (!bar) {
+    bar = document.createElement('div');
+    bar.id = 'lab-next-bar';
+    bar.className = 'lab-next-bar';
+    document.body.appendChild(bar);
+  }
+  const idx = sequence.indexOf(id);
+  const next = idx >= 0 && idx < sequence.length - 1 ? sequence[idx + 1] : 'home';
+  const labels = {home:'次：攻撃を学ぶ',attack:'次：暗号を試す',crypto:'次：CTFに挑戦',ctf:'次：脅威分析',threat:'次：通信解析',packet:'次：スコア確認',dashboard:'次：パスポート',passport:'TOPへ戻る',vault:'TOPへ戻る'};
+  bar.innerHTML = `<button type="button" class="top" onclick="gotoPage('home',this)">TOPへ戻る</button>` +
+    `<button type="button" class="next" onclick="gotoPage('${next}',this)">${labels[id] || '次の学習へ'}</button>`;
+}
 function gotoPage(id, el) {
   if (id === 'vault') { location.href = './'; return; }  // 実用金庫は専用ページ（index.html）に分離
   // Hide all pages
@@ -1647,6 +1702,7 @@ function gotoPage(id, el) {
 
   // Scroll to top smoothly
   window.scrollTo({top: 0, behavior: 'smooth'});
+  updateLabNext(id);
 }
 
 // Keep old showPage working (called from onclick in pages)
@@ -3270,6 +3326,7 @@ async function coachHibpCheck(){
 
 window.addEventListener('DOMContentLoaded',()=>{
   loadState(); // ← localStorage から進捗を復元
+  updateLabNext('home');
   initJwt();
   generateHashQuiz();
   setCsrf(false);
