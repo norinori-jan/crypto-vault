@@ -14,15 +14,15 @@
 <style>
 /* ── RESET & VARS ── */
 :root{
-  --bg:#080810;--surface:#0f0f1a;--surface2:#151525;--surface3:#1c1c30;
-  --border:#252540;--border2:#303060;
-  --green:#00ff88;--green2:#00cc66;--green-dim:rgba(0,255,136,.08);
-  --red:#ff3366;--red2:#cc2244;--red-dim:rgba(255,51,102,.08);
-  --amber:#ffaa00;--amber-dim:rgba(255,170,0,.08);
-  --blue:#4488ff;--blue-dim:rgba(68,136,255,.08);
-  --purple:#aa66ff;--purple-dim:rgba(170,102,255,.08);
-  --cyan:#00ddff;--cyan-dim:rgba(0,221,255,.08);
-  --text:#d0d0e8;--muted:#505070;--dim:#303050;
+  --bg:#ffffff;--surface:#ffffff;--surface2:#f3f6fb;--surface3:#e8eef7;
+  --border:#9ba8ba;--border2:#5d6d82;
+  --green:#176b3a;--green2:#0e4d29;--green-dim:#edf8f1;
+  --red:#b42318;--red2:#7a1f19;--red-dim:#fff1f0;
+  --amber:#8a5200;--amber-dim:#fff7e6;
+  --blue:#174ea6;--blue-dim:#edf4ff;
+  --purple:#663399;--purple-dim:#f4effa;
+  --cyan:#005f73;--cyan-dim:#edfafa;
+  --text:#111111;--muted:#3f4a59;--dim:#5d6877;
   --mono:'JetBrains Mono',monospace;--display:'Syne',sans-serif;
   --r:6px;--r2:10px;
 }
@@ -31,7 +31,7 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px;min-height:100vh;overflow-x:hidden}
 
 /* scanline overlay */
-body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,255,136,.015) 3px,rgba(0,255,136,.015) 4px);pointer-events:none;z-index:9998}
+body::after{display:none}
 
 /* ── NAV ── */
 .nav{display:flex;align-items:center;gap:0;padding:0;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100;overflow-x:auto}
@@ -321,6 +321,73 @@ input[type=text],input[type=password],textarea,select{
 .lab-next-bar .top{border-color:#72d6ff;color:#72d6ff}
 @media(min-width:700px){.lab-next-bar{bottom:12px;left:auto;right:12px;width:min(420px,calc(100vw - 24px))}}
 @media(max-width:699px){.nemi-flow{grid-template-columns:1fr 1fr!important}.nemi-flow>div:last-child{grid-column:1/-1}}
+
+/* 2026-11-29-02: iPhone readable / tap-safe overrides */
+body{
+  background:#ffffff;color:#111111;font-size:16px;line-height:1.6;
+  padding-bottom:88px;
+}
+body::after{display:none}
+.container{background:#ffffff}
+.top-nav,.bottom-nav{display:none!important}
+.page{min-height:calc(100vh - 88px)}
+.term-title,.mod-card-sub,.section-title,.field label,.slider-lbl,
+.label-key,.xp-num,.progress-info,.skill-name,.badge-name,.warn-banner,
+.notice,.dim,.muted{color:#3f4a59!important}
+.warn-banner{background:#fff7e6;border:2px solid #8a5200;color:#111111!important;font-size:14px}
+.section,.mod-card,.passport,.compare-pane,.demo-pane,.term-out,.code-block,
+.inner-tab,.badge-item,.event-log,.card{background:#ffffff;border:2px solid #9ba8ba;box-shadow:none}
+.mod-card-title,.section-title,.level-name,.code-block pre,.term-out{color:#111111!important}
+input[type=text],input[type=password],textarea,select{
+  min-height:44px;background:#ffffff;border:2px solid #64748b;color:#111111;font-size:16px
+}
+button,.btn,.nav-tab,.bottom-nav-item,.mod-card,a.btn{
+  touch-action:manipulation;min-height:44px!important
+}
+.btn,.mod-card{font-weight:700}
+.btn-green,.btn-blue,.btn-red,.btn-amber,.btn-purple{
+  background:#174ea6!important;border:2px solid #174ea6!important;color:#ffffff!important
+}
+.btn-red{background:#b42318!important;border-color:#b42318!important}
+.btn-amber{background:#8a5200!important;border-color:#8a5200!important}
+.btn-ghost{background:#ffffff!important;border:2px solid #64748b!important;color:#111111!important}
+.lab-next-bar{
+  left:8px;right:8px;bottom:8px;width:auto;min-height:64px;
+  background:#ffffff;border:2px solid #64748b;border-radius:12px;
+  z-index:900;
+}
+.lab-next-bar button{background:#ffffff!important;border:2px solid #64748b!important;color:#111111!important;font-size:14px!important}
+.lab-next-bar .next{background:#174ea6!important;border-color:#174ea6!important;color:#ffffff!important}
+.lab-next-bar .top{color:#111111!important}
+.purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 24px}
+.purpose-btn,.skill-button,.trouble-button{
+  min-height:56px!important;width:100%;padding:12px;border:2px solid #174ea6;border-radius:10px;
+  background:#174ea6!important;color:#ffffff!important;font-size:15px;font-weight:800;text-align:left
+}
+.skill-progress{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 24px}
+.skill-button{background:#ffffff!important;color:#111111!important;border-color:#64748b!important;display:flex;justify-content:space-between}
+.skill-button.done{border-color:#176b3a!important;background:#edf8f1!important}
+.build-badge{position:fixed;right:8px;top:8px;z-index:950;background:#111111;color:#ffffff;border-radius:8px;padding:6px 8px;font-size:11px;font-weight:700}
+.step-indicator{background:#edf4ff;border:2px solid #174ea6;border-radius:10px;padding:10px 12px;margin-bottom:12px;color:#111111;font-size:15px;font-weight:800}
+.trouble-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.trouble-card{background:#ffffff;border:2px solid #9ba8ba;border-radius:10px;padding:14px;margin-bottom:12px}
+.trouble-card h3{font-size:18px;margin-bottom:8px;color:#111111}
+.trouble-card p,.trouble-card li{font-size15px;line-height1.6;color:#111111}
+.trouble-card pre{white-space:pre-wrap;word-break:break-word;background:#f3f6fb;border:2px solid #64748b;color:#111111;padding10px;border-radius8px;font-size13px}
+@media(max-width:600px){.purpose-grid{grid-template-columns:1fr}.mod-grid{grid-template-columns:1fr}}
+
+#ecoNav{
+  background:#f3f6fb!important;border:2px solid #64748b!important;color:#111111!important;
+}
+#ecoNav *{color:#111111!important}
+#ecoNav .en-i{background:#ffffff!important;border:2px solid #64748b!important;color:#111111!important}
+#ecoNav .en-i.here{background:#dbeafe!important;border-color:#174ea6!important;color:#111111!important}
+#ecoNav .en-i small,#ecoNav .en-t,#ecoNav summary,#ecoNav td,#ecoNav .en-s{color:#3f4a59!important}
+#ecoNav a.pr{background:#174ea6!important;color:#ffffff!important}
+#ecoNav .en-g a{background:#174ea6!important;border:2px solid #174ea6!important;color:#ffffff!important}
+#ecoNav .en-g a.pr{background:#174ea6!important;color:#ffffff!important}
+.guest-lock-overlay{background:#e5eaf2!important}
+.guest-lock-overlay div{color:#111111!important}
 </style>
 </head>
 
@@ -378,6 +445,21 @@ input[type=text],input[type=password],textarea,select{
 <div class="container">
   <div class="term-header"><div class="term-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="term-title">VAULT LAB v1.0 — Hacker Learning Terminal</span></div>
   <div class="warn-banner">⚠ 教育目的のみ — すべての攻撃デモはブラウザ内サンドボックスで動作します。実際のシステムへの適用は違法です。</div>
+
+  <div id="lab-step" class="step-indicator">ステップ 1 / 8</div>
+  <div class="purpose-grid" aria-label="どれを使う">
+    <button type="button" class="purpose-btn" data-action="purpose-kagi">パスワードを保管したい → KAGI</button>
+    <button type="button" class="purpose-btn" data-action="purpose-migrate">旧金庫のデータを移したい → 移行手順</button>
+    <button type="button" class="purpose-btn" data-action="purpose-learn">暗号の仕組みを学びたい → 学習の最初へ</button>
+    <button type="button" class="purpose-btn" data-action="purpose-table">表を整理したい → table-pad</button>
+    <button type="button" class="purpose-btn" data-action="purpose-trouble">困った時 → 対処画面</button>
+  </div>
+  <div class="skill-progress" aria-label="スキル進捗">
+    <button type="button" class="skill-button" data-action="skill-theme" data-theme="attack" data-cryptolab-skill="attack">Attack Simulator <span>未着手</span></button>
+    <button type="button" class="skill-button" data-action="skill-theme" data-theme="crypto" data-cryptolab-skill="crypto">Crypto Playground <span>未着手</span></button>
+    <button type="button" class="skill-button" data-action="skill-theme" data-theme="ctf" data-cryptolab-skill="ctf">CTF Challenge <span>未着手</span></button>
+    <button type="button" class="skill-button" data-action="skill-theme" data-theme="threat" data-cryptolab-skill="threat">Threat Model <span>未着手</span></button>
+  </div>
 
   <div style="margin-bottom:24px">
     <div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--green);margin-bottom:6px;text-shadow:0 0 30px rgba(0,255,136,.2)">White Hat<br>Learning Platform</div>
@@ -1628,6 +1710,15 @@ X-Content-Type-Options: nosniff"></textarea>
 
 
 <!-- BOTTOM NAV (mobile, TASK 2) -->
+<!-- 困った時：症状別辞書型ガイド -->
+<div class="page" id="page-trouble">
+  <div class="container">
+    <div id="lab-step-trouble" class="step-indicator">ステップ 8 / 8</div>
+    <h1 style="font-size:22px;margin-bottom:12px;color:#111111">困った時</h1>
+    <div class="trouble-grid" id="trouble-grid"></div>
+  </div>
+</div>
+
 <nav class="bottom-nav" id="bottom-nav" aria-label="メインナビゲーション">
   <button class="bottom-nav-item active" data-page="home" onclick="gotoPage('home',this)">
     <span class="bni-icon">🏠</span><span>HOME</span>
@@ -1660,6 +1751,10 @@ X-Content-Type-Options: nosniff"></textarea>
   </button>
 </nav>
 
+<div class="build-badge">ビルド 2026-11-29-02
+  <button type="button" data-action="check-update" style="margin-left:6px;min-height:44px">更新を確認</button>
+</div>
+
 <script>
 // ── UNIFIED NAV (replaces showPage, syncs top+bottom) ──────────────
 function updateLabNext(id) {
@@ -1672,10 +1767,17 @@ function updateLabNext(id) {
     document.body.appendChild(bar);
   }
   const idx = sequence.indexOf(id);
-  const next = idx >= 0 && idx < sequence.length - 1 ? sequence[idx + 1] : 'home';
-  const labels = {home:'次：攻撃を学ぶ',attack:'次：暗号を試す',crypto:'次：CTFに挑戦',ctf:'次：脅威分析',threat:'次：通信解析',packet:'次：スコア確認',dashboard:'次：パスポート',passport:'TOPへ戻る',vault:'TOPへ戻る'};
-  bar.innerHTML = `<button type="button" class="top" onclick="gotoPage('home',this)">TOPへ戻る</button>` +
-    `<button type="button" class="next" onclick="gotoPage('${next}',this)">${labels[id] || '次の学習へ'}</button>`;
+  const isLast = idx === sequence.length - 1;
+  const next = isLast ? 'home' : (idx >= 0 ? sequence[idx + 1] : sequence[0]);
+  const back = idx > 0 ? sequence[idx - 1] : 'home';
+  const labels = {home:'次：攻撃',attack:'次：暗号',crypto:'次：CTF',ctf:'次：脅威分析',threat:'次：通信解析',packet:'次：スコア',dashboard:'次：パスポート',passport:'完了・TOPへ戻る'};
+  const step = idx >= 0 ? idx + 1 : 1;
+  const indicator = document.querySelector('#lab-step') || document.querySelector('#lab-step-trouble');
+  if (indicator) indicator.textContent = `ステップ ${step} / ${sequence.length}`;
+  bar.innerHTML =
+    `<button type="button" data-action="flow-back" data-page="${back}">戻る</button>` +
+    `<button type="button" class="next" data-action="${isLast?'flow-top':'flow-next'}" ${isLast?'':`data-page="${next}"`}>${isLast?'完了。TOPへ戻る':labels[id] || '次へ'}</button>` +
+    `<button type="button" class="top" data-action="flow-top">TOPへ戻る</button>`;
 }
 function gotoPage(id, el) {
   if (id === 'vault') { location.href = './'; return; }  // 実用金庫は専用ページ（index.html）に分離
@@ -1707,6 +1809,109 @@ function gotoPage(id, el) {
 
 // Keep old showPage working (called from onclick in pages)
 function showPage(id, el) { gotoPage(id, el); }
+
+// クリック処理を data-action に統一し、タップ判定と状態保存を一元化
+document.addEventListener('click', function(ev) {
+  const actionEl = ev.target.closest('[data-action]');
+  if (!actionEl) return;
+  const action = actionEl.dataset.action;
+  if (action === 'purpose-kagi') window.open('https://kagi-web.pages.dev/', '_blank', 'noopener');
+  if (action === 'purpose-migrate') gotoPage('vault');
+  if (action === 'purpose-learn') gotoPage('crypto');
+  if (action === 'purpose-table') window.open('https://norinori-jan.github.io/table-pad/', '_blank', 'noopener');
+  if (action === 'purpose-trouble') gotoPage('trouble');
+  if (action === 'skill-theme') {
+    const skill = actionEl.dataset.cryptolabSkill;
+    try { localStorage.setItem('cryptolab_skill_' + skill, 'done'); } catch (_) {}
+    actionEl.classList.add('done');
+    const span=actionEl.querySelector('span'); if(span) span.textContent='完了';
+    gotoPage(actionEl.dataset.theme);
+  }
+  if (action === 'flow-back') gotoPage(actionEl.dataset.page);
+  if (action === 'flow-next') gotoPage(actionEl.dataset.page);
+  if (action === 'flow-top') window.location.href='https://norinori-jan.github.io/security-hub/';
+  if (action === 'check-update') {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistration().then(async reg => {
+        if (!reg) { alert('更新確認用のService Workerがありません。Safari/PWAでキャッシュを確認してください。'); return; }
+        await reg.update();
+        alert('更新確認を開始しました。新しい版があれば再読み込みします。');
+        location.reload();
+      }).catch(() => alert('更新確認に失敗しました。ページを再読み込みしてください。'));
+    } else location.reload();
+  }
+  if (action === 'trouble-copy') {
+    const pre = actionEl.parentElement.querySelector('pre');
+    const text = pre ? pre.textContent : '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => { if(pre){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);} });
+    } else if (pre) { const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r); }
+  }
+});
+
+const troubleItems = [
+  {symptom:'ボタンが押せない',why:'JavaScript例外、重なり、描画前バインド、または画面キャッシュが原因です。',
+   now:'ページを最新表示にし、押せないボタンの中心を再確認します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";$r=Get-ChildItem $HOME -Directory -Recurse -Force -ErrorAction SilentlyContinue|Where-Object{Test-Path (Join-Path $_.FullName ".git")} |Where-Object{$_.Name -in "crypto-vault","security-hub"}|Select-Object -First 1;if($r){Set-Location $r.FullName;git status --short --branch}',
+   fallback:'別ブラウザのタブで開き、Service Workerを更新後に再読み込みします。',
+   next:'それでも続く場合は新しいSafariタブで公開URLを開き、スクリーンショットと時刻を記録します。'},
+  {symptom:'古い画面が出る',why:'Safariタブ、ホーム画面PWA、ブラウザキャッシュの保存領域が別だからです。',
+   now:'画面右上の更新を確認を押し、ビルド番号を確認します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";Start-Process "https://norinori-jan.github.io/crypto-vault/lab.html";',
+   fallback:'ホーム画面のアプリは削除して入れ直すと最新になります。',
+   next:'Safariではスーパーリロードではなく、更新確認ボタンとビルド番号で判定します。'},
+  {symptom:'PRがマージされていない',why:'作業ブランチは公開mainとは別です。',
+   now:'現在のPR一覧と未マージ状態を確認します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";Set-Location (Get-ChildItem $HOME -Directory -Recurse -Force -ErrorAction SilentlyContinue|Where-Object{Test-Path (Join-Path $_.FullName ".git")} |Where-Object{$_.Name -eq "crypto-vault"}|Select-Object -First 1).FullName;gh pr status',
+   fallback:'PRが0件なら作業ブランチをPushし、gh pr createで作成します。',
+   next:'マージ後は公開URLへ反映されるまで数分待ち、ビルド番号を確認します。'},
+  {symptom:'push拒否',why:'保護ブランチ、認証、未コミット差分、リモート更新が原因です。',
+   now:'作業ブランチを作り直す前にfetchとstatusを確認します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";$r=Get-ChildItem $HOME -Directory -Recurse -Force -ErrorAction SilentlyContinue|Where-Object{Test-Path (Join-Path $_.FullName ".git")} |Where-Object{$_.Name -eq "crypto-vault"}|Select-Object -First 1;if($r){Set-Location $r.FullName;git fetch origin --prune;git status --short --branch;git switch -c feature/crypto-lab-recovery;git push -u origin HEAD}',
+   fallback:'認証エラーならgh auth statusを確認し、gh auth loginで再認証します。',
+   next:'保護ブランチへの直接Pushは使わずPRを作成します。'},
+  {symptom:'復号失敗',why:'マスターパスワード、保存形式、反復回数の不一致、またはデータ破損です。',
+   now:'既存データを消さず、バックアップを残して確認します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";$r=Get-ChildItem $HOME -Directory -Recurse -Force -ErrorAction SilentlyContinue|Where-Object{Test-Path (Join-Path $_.FullName ".git")} |Where-Object{$_.Name -eq "crypto-vault"}|Select-Object -First 1;if($r){Set-Location $r.FullName;git status --short --branch}',
+   fallback:'パスワード候補を推測せず、旧金庫のバックアップとマスターパスワードの別保管を確認します。',
+   next:'復号できないときは上書きせず、端末のバックアップを二重保管します。'},
+  {symptom:'バックアップが見つからない',why:'ファイル名、保存先、iCloud同期、別保存領域が原因です。',
+   now:'iCloud Drive/KAGI-BACKUP/とローカルのDownloadsを確認します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";Get-ChildItem $HOME -Recurse -File -Filter "kagi-backup_*.json" -ErrorAction SilentlyContinue|Sort-Object LastWriteTime -Descending|Select-Object -First 20 FullName,Length,LastWriteTime',
+   fallback:'見つからなければクラウド同期・USB・PC・別端末の控えを確認します。',
+   next:'見つかったら復号前にコピーを作り、元ファイルを上書きしません。'},
+  {symptom:'ネミ語の置換表が読めない',why:'パスコード違い、暗号形式不一致、置換表欠落です。',
+   now:'暗号化プロファイル名とパスコードの入力を確認します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";$r=Get-ChildItem $HOME -Directory -Recurse -Force -ErrorAction SilentlyContinue|Where-Object{Test-Path (Join-Path $_.FullName ".git")} |Where-Object{$_.Name -eq "crypto-vault"}|Select-Object -First 1;if($r){Set-Location $r.FullName}',
+   fallback:'パスコードを推測せず、置換表をロック状態のまま安全に停止します。',
+   next:'暗号化エラーなら元ファイルを削除せず別経路から復元します。'},
+  {symptom:'音声が使えない',why:'iPhone Safariの権限拒否、ブラウザ非対応、マイク利用不可です。',
+   now:'テキスト入力欄とボタン操作へ切り替えて続行します。',
+   command:'[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();$ErrorActionPreference="Stop";Start-Process "https://norinori-jan.github.io/crypto-vault/lab.html"',
+   fallback:'設定でマイク許可を確認し、別ブラウザまたはSafariで再試行します。',
+   next:'音声機能だけで進めず、テキストコマンドを標準の操作にします。'}
+];
+function renderTrouble() {
+  const grid=document.getElementById('trouble-grid');
+  if(!grid)return;
+  grid.innerHTML=troubleItems.map((x,i)=>`<article class="trouble-card" data-trouble="${i}">
+    <h3>${i+1}. ${x.symptom}</h3>
+    <p><b>なぜ起きるか：</b>${x.why}</p>
+    <p><b>今すぐ：</b>${x.now}</p>
+    <p><b>PowerShell：</b></p><pre>${x.command.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</pre>
+    <button type="button" class="purpose-btn" data-action="trouble-copy">コマンドをコピー</button>
+    <p><b>それでもダメなら：</b>${x.fallback}</p>
+    <p><b>さらにその先：</b>${x.next}</p>
+  </article>`).join('');
+}
+document.addEventListener('DOMContentLoaded',()=>{renderTrouble();renderSkillState();updateLabNext('home')});
+function renderSkillState(){
+  document.querySelectorAll('[data-cryptolab-skill]').forEach(el=>{
+    let done=false;try{done=localStorage.getItem('cryptolab_skill_'+el.dataset.cryptolabSkill)==='done'}catch(_){}
+    el.classList.toggle('done',done);
+    const span=el.querySelector('span');if(span)span.textContent=done?'完了':'未着手';
+  });
+}
 
 // ── CTF BADGE COUNT SYNC ───────────────────────────────────────────
 function updateCtfBadge() {
